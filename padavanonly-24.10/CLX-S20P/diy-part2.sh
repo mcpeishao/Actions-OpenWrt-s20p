@@ -51,3 +51,11 @@ sed -i '/myddns_ipv4/,$d' feeds/packages/net/ddns-scripts/files/etc/config/ddns
 ##-----------------Display fixed frequency info for MT7986A-----------------
 sed -i '/"mediatek"\/\*|"mvebu"\/\*)/i "mediatek/filogic")\n\tcpu_freq="2.0GHz" ;;' package/emortal/autocore/files/generic/cpuinfo
 
+##-----------------AdGuardHome / MosDNS LuCI-----------------
+## immortalwrt 24.10 luci feed has no luci-app-adguardhome / luci-app-mosdns,
+## so CONFIG_PACKAGE_*=y alone gets silently dropped by make defconfig.
+git clone --depth=1 https://github.com/rufengsuixing/luci-app-adguardhome package/luci-app-adguardhome
+sed -i "s|option workdir.*|option workdir '/etc/AdGuardHome'|; s|option binpath.*|option binpath '/usr/bin/AdGuardHome'|" package/luci-app-adguardhome/root/etc/config/AdGuardHome
+rm -rf feeds/packages/net/mosdns feeds/packages/net/v2ray-geodata
+git clone --depth=1 https://github.com/sbwml/luci-app-mosdns -b v5 package/mosdns
+git clone --depth=1 https://github.com/sbwml/v2ray-geodata package/v2ray-geodata
