@@ -36,6 +36,7 @@ EOF
 git clone https://github.com/sbwml/luci-app-quickfile package/quickfile
 git clone --depth=1 https://github.com/LazuliKao/luci-theme-fluent /tmp/luci-theme-fluent
 cp -a /tmp/luci-theme-fluent/package/* package/
+rm -rf /tmp/luci-theme-fluent
 git clone https://github.com/eamonxg/luci-theme-shadcn package/luci-theme-shadcn
 rm -rf feeds/luci/themes/luci-theme-argon
 git clone https://github.com/jerrykuku/luci-theme-argon package/luci-theme-argon
@@ -63,6 +64,7 @@ git clone --depth=1 https://github.com/sbwml/v2ray-geodata package/v2ray-geodata
 ##-----------------Parental control / anti-addiction-----------------
 git clone --depth=1 https://github.com/sirpdboy/luci-app-parentcontrol package/luci-app-parentcontrol
 git clone --depth=1 https://github.com/sirpdboy/luci-app-timecontrol package/luci-app-timecontrol
+sed -i 's|rm -f /tmp/luci-\*|rm -rf /tmp/luci-*|' package/luci-app-timecontrol/luci-app-timecontrol/Makefile
 
 ##-----------------Default WiFi SSID/key-----------------
 mkdir -p package/base-files/files/etc/uci-defaults
