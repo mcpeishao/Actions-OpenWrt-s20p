@@ -59,3 +59,24 @@ sed -i "s|option workdir.*|option workdir '/etc/AdGuardHome'|; s|option binpath.
 rm -rf feeds/packages/net/mosdns feeds/packages/net/v2ray-geodata
 git clone --depth=1 https://github.com/sbwml/luci-app-mosdns -b v5 package/mosdns
 git clone --depth=1 https://github.com/sbwml/v2ray-geodata package/v2ray-geodata
+
+##-----------------Parental control / anti-addiction-----------------
+git clone --depth=1 https://github.com/sirpdboy/luci-app-parentcontrol package/luci-app-parentcontrol
+git clone --depth=1 https://github.com/sirpdboy/luci-app-timecontrol package/luci-app-timecontrol
+
+##-----------------Default WiFi SSID/key-----------------
+mkdir -p package/base-files/files/etc/uci-defaults
+cat > package/base-files/files/etc/uci-defaults/98-s20p-wifi <<'EOS'
+#!/bin/sh
+for i in 0 1; do
+  band=$(uci -q get wireless.radio${i}.band)
+  if [ "$band" = "5g" ]; then ssid="S20P_5G"; else ssid="S20P"; fi
+  uci -q set wireless.default_radio${i}.ssid="$ssid"
+  uci -q set wireless.default_radio${i}.encryption="psk2+ccmp"
+  uci -q set wireless.default_radio${i}.key="12345678"
+  uci -q set wireless.radio${i}.disabled="0"
+done
+uci commit wireless
+exit 0
+EOS
+chmod +x package/base-files/files/etc/uci-defaults/98-s20p-wifi
